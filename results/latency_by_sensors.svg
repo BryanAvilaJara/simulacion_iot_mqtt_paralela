@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="32" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700">Latencia promedio por cantidad de sensores</text>
+<line x1="80" y1="450" x2="870" y2="450" stroke="#222"/>
+<line x1="80" y1="60" x2="80" y2="450" stroke="#222"/>
+<text x="450.0" y="500" text-anchor="middle" font-family="Arial" font-size="15">Sensores</text>
+<text x="22" y="260.0" text-anchor="middle" font-family="Arial" font-size="15" transform="rotate(-90 22 260.0)">Latencia promedio ms</text>
+<polyline points="80.0,412.6 431.1,261.8 870.0,95.5" fill="none" stroke="#006d77" stroke-width="3"/>
+<circle cx="80.0" cy="412.6" r="5" fill="#00a676" />
+<circle cx="431.1" cy="261.8" r="5" fill="#00a676" />
+<circle cx="870.0" cy="95.5" r="5" fill="#00a676" />
+</svg>
