@@ -6,7 +6,7 @@ param(
     [int]$Duration = 60,
     [string]$Broker = "127.0.0.1",
     [string]$Executable = ".\build\iot_mpi_simulator.exe",
-    [string]$Output = ".\results\experiments.csv"
+    [string]$Output = ".\docs\03_ANEXOS_RESULTADOS\experiments.csv"
 )
 
 $ErrorActionPreference = "Stop"
@@ -24,7 +24,7 @@ if (-not (Test-Path $Executable)) {
     throw "No se encontro $Executable. Compile primero con .\scripts\build_windows_msys2.ps1"
 }
 
-New-Item -ItemType Directory -Force .\results | Out-Null
+New-Item -ItemType Directory -Force .\docs\03_ANEXOS_RESULTADOS | Out-Null
 "timestamp,processes,threads,sensors,interval_seconds,duration_seconds,throughput_msgs_s,total_messages,notes" | Set-Content $Output
 
 foreach ($sensorCount in $Sensors) {

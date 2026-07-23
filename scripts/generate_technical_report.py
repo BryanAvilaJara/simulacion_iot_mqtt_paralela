@@ -22,10 +22,10 @@ from reportlab.platypus import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "output" / "pdf"
-CHARTS = OUT / "graficos_informe_tecnico"
-PDF = OUT / "informe_tecnico_plataforma_iot_paralela.pdf"
-DATA = ROOT / "results" / "experiments.csv"
+OUT = ROOT / "docs" / "01_INFORME_ACADEMICO"
+CHARTS = ROOT / "docs" / "03_ANEXOS_RESULTADOS" / "graficos_informe_academico"
+PDF = OUT / "INFORME_ACADEMICO_NEXAGRID_IOT_UNMSM.pdf"
+DATA = ROOT / "docs" / "03_ANEXOS_RESULTADOS" / "experiments.csv"
 
 NAVY = colors.HexColor("#16324F")
 BLUE = colors.HexColor("#236B8E")
@@ -200,7 +200,7 @@ def header_footer(canvas, doc):
     canvas.line(doc.leftMargin, h - 1.35 * cm, w - doc.rightMargin, h - 1.35 * cm)
     canvas.setFont(FONT, 8)
     canvas.setFillColor(MUTED)
-    canvas.drawString(doc.leftMargin, h - 1.08 * cm, "NexaGrid IoT — Informe técnico")
+    canvas.drawString(doc.leftMargin, h - 1.08 * cm, "UNMSM — Ingeniería de Software — NexaGrid IoT")
     canvas.drawRightString(w - doc.rightMargin, .85 * cm, f"Página {doc.page}")
     canvas.restoreState()
 
@@ -218,48 +218,53 @@ def build():
     doc = SimpleDocTemplate(
         str(PDF), pagesize=A4, rightMargin=2.2 * cm, leftMargin=2.5 * cm,
         topMargin=1.8 * cm, bottomMargin=1.7 * cm,
-        title="NexaGrid IoT: informe técnico de simulación paralela mediante MPI, OpenMP y MQTT",
-        author="Plataforma de Simulación IoT Paralela",
-        subject="Arquitectura híbrida MPI/OpenMP para simulación IoT",
+        title="Informe académico: NexaGrid IoT",
+        author="Equipo de desarrollo NexaGrid IoT",
+        subject="Producto de software para simulación IoT paralela y concurrente",
     )
     story = []
 
-    story += [Spacer(1, 3.0 * cm), Paragraph("INFORME TÉCNICO", st["subtitle"]), Spacer(1, .35 * cm),
+    story += [Spacer(1, 1.5 * cm),
+              Paragraph("UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS", st["subtitle"]),
+              Paragraph("Facultad de Ingeniería de Sistemas e Informática", st["subtitle"]),
+              Paragraph("Escuela Profesional de Ingeniería de Software", st["subtitle"]),
+              Spacer(1, 1.25 * cm), Paragraph("INFORME ACADÉMICO", st["subtitle"]), Spacer(1, .35 * cm),
               Paragraph("NexaGrid IoT", st["title"]),
-              Spacer(1, .45 * cm), Paragraph("Plataforma de Simulación IoT Paralela", st["subtitle"]),
-              Spacer(1, 2.0 * cm)]
-    cover = [["Área", "Computación paralela, sistemas concurrentes e Internet de las cosas"],
+              Paragraph("Plataforma de simulación paralela y concurrente de sensores para ciudades inteligentes", st["subtitle"]),
+              Spacer(1, 1.25 * cm)]
+    cover = [["Naturaleza", "Producto de software implementado y validado experimentalmente"],
+             ["Área", "Computación paralela, sistemas concurrentes e Internet de las cosas"],
              ["Tecnologías", "C++, MPI, OpenMP, MQTT, Eclipse Mosquitto, Python y PySide6"],
-             ["Objeto de estudio", "Escalabilidad y comportamiento de una simulación de hasta 100 000 sensores virtuales"],
+             ["Capacidad validada", "Simulación y observación de hasta 100 000 sensores virtuales"],
              ["Fecha", date.today().strftime("%d/%m/%Y")]]
     story.append(academic_table(cover, [3.4 * cm, 11.4 * cm], 9.4))
-    story += [Spacer(1, 2.1 * cm), Paragraph("Documento técnico elaborado a partir del código fuente y de 216 ejecuciones experimentales registradas por la plataforma.", st["subtitle"]), PageBreak()]
+    story += [Spacer(1, 1.3 * cm), Paragraph("Informe integral sustentado en el producto ejecutable, el código fuente y 216 ejecuciones experimentales registradas.", st["subtitle"]), PageBreak()]
 
     story += [H1("Resumen", st), P(
-        "Este trabajo presenta el diseño, implementación y evaluación de una plataforma híbrida para simular sensores ambientales de una ciudad inteligente. "
+        "NexaGrid IoT es un producto de software terminado para simular, transmitir y visualizar la actividad de sensores ambientales en una ciudad inteligente. "
         "La solución distribuye el espacio de sensores entre procesos mediante Message Passing Interface (MPI) y subdivide la carga local entre hilos mediante OpenMP. "
         "Cada hilo mantiene un cliente MQTT que publica mediciones sintéticas de temperatura y humedad hacia un broker Eclipse Mosquitto; una interfaz gráfica en Python consume los mensajes y muestra actividad, throughput, latencia y uso de recursos. "
-        f"La evaluación comprende {summary['count']} configuraciones exitosas con 10 000, 50 000 y 100 000 sensores, 1 a 8 procesos, 1 a 32 hilos e intervalos de 5, 10 y 15 segundos. En el conjunto registrado no se observó pérdida de mensajes. "
+        f"La validación comprende {summary['count']} configuraciones exitosas con 10 000, 50 000 y 100 000 sensores, 1 a 8 procesos, 1 a 32 hilos e intervalos de 5, 10 y 15 segundos. En el conjunto registrado no se observó pérdida de mensajes en el entorno local. "
         "El análisis evidencia que la tasa nominal está determinada principalmente por el número de sensores y el intervalo de publicación, mientras que procesos e hilos aportan capacidad de ejecución hasta alcanzar límites del broker, del sistema operativo o del patrón periódico de carga. La principal contribución es una arquitectura reproducible que integra paralelismo distribuido, memoria compartida y mensajería asíncrona en un mismo caso de estudio.", st),
         Paragraph("<b>Palabras clave:</b> programación paralela, concurrencia, MPI, OpenMP, MQTT, IoT, escalabilidad, ciudad inteligente.", st["body"]),
         H1("Abstract", st), P(
         "This report describes the design, implementation, and evaluation of a hybrid platform for simulating environmental sensors in a smart-city scenario. MPI distributes virtual sensors among processes, while OpenMP partitions each process workload among threads. Each thread owns an MQTT client that publishes synthetic temperature and humidity measurements to an Eclipse Mosquitto broker. A Python dashboard subscribes to all zones and displays activity, throughput, latency, and resource usage. The experimental matrix contains 216 successful runs and evaluates 10,000 to 100,000 sensors, 1 to 8 processes, 1 to 32 threads, and publication intervals of 5, 10, and 15 seconds. The recorded dataset reports zero message loss. Results show that the configured publication rate dominates nominal throughput, whereas parallel resources provide execution capacity until communication, broker, operating-system, or workload-rate limits prevail.", st),
         Paragraph("<b>Keywords:</b> parallel programming, concurrency, MPI, OpenMP, MQTT, Internet of Things, scalability.", st["body"]), PageBreak()]
 
-    contents = ["1. Introducción", "2. Planteamiento del problema", "3. Objetivos", "4. Fundamentos teóricos", "5. Arquitectura de la solución", "6. Diseño e implementación", "7. Concurrencia y seguridad", "8. Metodología experimental", "9. Resultados", "10. Discusión", "11. Limitaciones y trabajo futuro", "12. Conclusiones", "Referencias", "Anexo técnico"]
+    contents = ["1. Introducción", "2. Problema y respuesta implementada", "3. Propósito, requisitos y calidad", "4. Fundamentos teóricos", "5. Arquitectura de la solución", "6. Diseño e implementación", "7. Concurrencia y seguridad", "8. Metodología de validación", "9. Resultados", "10. Discusión", "11. Limitaciones y evolución", "12. Conclusiones", "Referencias", "Anexos técnicos"]
     story.append(H1("Contenido", st))
     story.extend(Paragraph(item, st["toc"]) for item in contents)
     story.append(PageBreak())
 
     story += [H1("1. Introducción", st), P(
         "Las aplicaciones de Internet de las cosas producen flujos continuos de eventos provenientes de numerosos dispositivos. Reproducir ese comportamiento con sensores físicos resulta costoso y poco flexible; una simulación permite controlar la escala, la frecuencia de envío y la topología de comunicación. Sin embargo, cuando la cantidad de entidades alcanza decenas o cientos de miles, una implementación estrictamente secuencial enfrenta límites de tiempo de cómputo, administración de conexiones y capacidad de publicación."),
-        P("El proyecto aborda este problema mediante un modelo híbrido. MPI representa el nivel de procesos y permite distribuir subconjuntos independientes de sensores. OpenMP explota el paralelismo de memoria compartida dentro de cada proceso. MQTT desacopla a productores y consumidores mediante un esquema publicación/suscripción, y el dashboard actúa como consumidor concurrente y herramienta de observación. Esta combinación permite estudiar no sólo velocidad, sino también reparto de carga, sincronización, comunicación y cuellos de botella."),
-        H1("2. Planteamiento del problema", st), P(
+        P("NexaGrid IoT resuelve este escenario mediante un modelo híbrido. MPI representa el nivel de procesos y distribuye subconjuntos independientes de sensores. OpenMP explota el paralelismo de memoria compartida dentro de cada proceso. MQTT desacopla productores y consumidores mediante publicación/suscripción, y el dashboard funciona como consumidor concurrente y herramienta de observación. El producto integra reparto de carga, sincronización, comunicación y análisis de rendimiento en una solución cohesionada."),
+        H1("2. Problema y respuesta implementada", st), P(
         "Se requiere simular una población masiva de sensores ambientales que publique periódicamente datos identificables y visualizables en tiempo real. El sistema debe conservar unicidad de identificadores, repartir equitativamente el trabajo, evitar condiciones de carrera, coordinar procesos independientes y registrar métricas suficientes para evaluar su comportamiento."),
-        H2("2.1 Pregunta de investigación", st), P("¿Cómo puede una arquitectura híbrida MPI/OpenMP generar y transmitir de manera concurrente las lecturas de hasta 100 000 sensores virtuales, y qué efecto tienen la escala, el intervalo y las unidades paralelas sobre throughput, latencia, pérdida y consumo de recursos?"),
-        H2("2.2 Hipótesis de trabajo", st), P("La descomposición por procesos e hilos permite mantener la tasa de publicación requerida para cargas masivas; no obstante, el aumento de unidades paralelas no garantiza speedup proporcional cuando la aplicación queda limitada por el intervalo configurado, el broker MQTT, la red local o la sobrecarga de conexiones.")]
+        H2("2.1 Respuesta de ingeniería", st), P("La respuesta construida combina una arquitectura híbrida MPI/OpenMP, mensajería MQTT y una interfaz de observación desacoplada. La plataforma genera y transmite concurrentemente hasta 100 000 lecturas identificables por ciclo, mantiene trazabilidad por proceso e hilo y permite variar escala, frecuencia y recursos paralelos sin recompilar el núcleo."),
+        H2("2.2 Alcance funcional", st), P("El producto cubre generación de temperatura y humedad, ubicación estable de sensores, publicación por zonas, recepción en tiempo real, representación de actividad, cálculo de throughput y latencia, automatización de experimentos y persistencia de resultados. No pretende reemplazar una red física ni modelar fenómenos climatológicos complejos.")]
 
-    story += [H1("3. Objetivos", st), H2("3.1 Objetivo general", st), P("Diseñar, implementar y evaluar una plataforma híbrida de simulación IoT que integre MPI, OpenMP y MQTT para producir y visualizar concurrentemente mediciones ambientales a gran escala."), H2("3.2 Objetivos específicos", st)]
+    story += [H1("3. Propósito, requisitos y calidad", st), H2("3.1 Propósito general", st), P("Proporcionar una plataforma de simulación IoT que integre MPI, OpenMP y MQTT para producir, transmitir, observar y evaluar concurrentemente mediciones ambientales a gran escala."), H2("3.2 Capacidades verificables", st)]
     story += bullets([
         "Distribuir de forma balanceada la población de sensores entre procesos MPI.",
         "Paralelizar la generación y publicación local mediante hilos OpenMP.",
@@ -269,6 +274,24 @@ def build():
         "Medir rendimiento, pérdida y recursos en una matriz sistemática de configuraciones.",
         "Analizar límites de escalabilidad y proponer mejoras técnicamente justificadas.",
     ], st)
+    story += [H2("3.3 Requisitos funcionales", st)]
+    story += bullets([
+        "RF-01: configurar cantidad de sensores, procesos, hilos, intervalo y duración.",
+        "RF-02: asignar cada sensor a un único proceso y a un único hilo de ejecución.",
+        "RF-03: generar lecturas JSON trazables con identidad, coordenadas, medición y marca temporal.",
+        "RF-04: publicar lecturas en tópicos MQTT organizados por zona.",
+        "RF-05: visualizar sensores conocidos, sensores activos, mensajes por segundo y latencia.",
+        "RF-06: registrar resultados experimentales reproducibles en formato CSV.",
+    ], st)
+    story += [H2("3.4 Atributos de calidad", st), academic_table([
+        ["Atributo", "Decisión incorporada"],
+        ["Rendimiento", "Partición híbrida MPI/OpenMP y clientes MQTT por hilo"],
+        ["Escalabilidad", "Parámetros de carga y matriz de hasta 100 000 sensores"],
+        ["Modificabilidad", "Separación entre simulador, broker, dashboard y scripts"],
+        ["Observabilidad", "Métricas de mensajes, latencia, pérdida, CPU y memoria"],
+        ["Confiabilidad", "Rangos sin solapamiento, contadores atómicos y liberación de recursos"],
+        ["Usabilidad", "Dashboard en tiempo real y comandos de ejecución parametrizados"],
+    ], [4.2 * cm, 12.0 * cm])]
 
     story += [H1("4. Fundamentos teóricos", st), H2("4.1 Paralelismo y concurrencia", st), P(
         "La concurrencia describe la coexistencia de actividades cuyo progreso se solapa; el paralelismo implica ejecución simultánea efectiva. En este sistema existen ambos fenómenos: los hilos OpenMP generan publicaciones en paralelo, los procesos MPI avanzan independientemente y los bucles de red MQTT operan concurrentemente con la lógica principal. La distinción es importante porque una aplicación puede ser concurrente sin lograr aceleración si espera por entrada/salida o por un servicio compartido."),
@@ -277,7 +300,7 @@ def build():
         H2("4.3 OpenMP y memoria compartida", st), P(
         "OpenMP expresa paralelismo mediante directivas de compilación y una biblioteca de ejecución. La región parallel crea un equipo de hilos por proceso. Cada hilo obtiene un rango disjunto de sensores, su generador pseudoaleatorio y su cliente MQTT. Los contadores del proceso permanecen compartidos y se protegen con operaciones atómicas."),
         H2("4.4 MQTT", st), P(
-        "MQTT es un protocolo cliente-servidor de publicación/suscripción. Los productores publican en tópicos, el broker enruta los mensajes y los consumidores se suscriben mediante filtros. El proyecto utiliza tópicos por zona y el comodín smartcity/sensors/#. Esta separación evita acoplar el simulador con el dashboard y permite incorporar consumidores adicionales."),
+        "MQTT es un protocolo cliente-servidor de publicación/suscripción. Los productores publican en tópicos, el broker enruta los mensajes y los consumidores se suscriben mediante filtros. NexaGrid IoT utiliza tópicos por zona y el comodín smartcity/sensors/#. Esta separación evita acoplar el simulador con el dashboard y permite incorporar consumidores adicionales."),
         H2("4.5 Escalabilidad, speedup y eficiencia", st), P(
         "Sea T1 el tiempo de una configuración base y Tp el tiempo con p unidades paralelas. El speedup clásico es S(p)=T1/Tp y la eficiencia E(p)=S(p)/p. Cuando la carga tiene una tasa fija, también puede compararse throughput, pero esa razón sólo representa aceleración si todas las configuraciones realizan trabajo equivalente sin estar limitadas deliberadamente por temporización. La ley de Amdahl advierte que la fracción serial y las sobrecargas acotan la aceleración alcanzable.")]
 
@@ -342,7 +365,7 @@ def build():
         "La latencia se limita inferiormente a cero ante pequeñas diferencias de reloj local.",
     ], st)
 
-    story += [PageBreak(), H1("8. Metodología experimental", st), P(
+    story += [PageBreak(), H1("8. Metodología de validación", st), P(
         "Se aplicó un diseño factorial sobre tres niveles de sensores (10 000, 50 000 y 100 000), cuatro cantidades de procesos (1, 2, 4 y 8), seis cantidades de hilos por proceso (1, 2, 4, 8, 16 y 32) y tres intervalos de publicación (5, 10 y 15 s). El producto 3×4×6×3 produce 216 configuraciones, todas registradas con estado correcto."),
         academic_table([
             ["Variable", "Niveles"], ["Sensores", "10 000; 50 000; 100 000"],
@@ -390,7 +413,7 @@ def build():
         "Sistema local: procesos MPI, broker y consumidor comparten CPU, memoria y pila de red.",
     ], st)
 
-    story += [H1("11. Limitaciones y trabajo futuro", st)]
+    story += [H1("11. Limitaciones y evolución", st)]
     story += bullets([
         "Las pruebas no aíslan hardware, versiones ni carga externa; se recomienda registrar ficha completa del entorno.",
         "La métrica de CPU del simulador requiere corregir el muestreo y verificar afinidad/procesos hijos.",
@@ -423,28 +446,28 @@ def build():
         "[5] Amdahl, G. M. (1967). Validity of the Single Processor Approach to Achieving Large-Scale Computing Capabilities. AFIPS Conference Proceedings, 30, 483–485.",
         "[6] Gropp, W., Lusk, E., & Skjellum, A. (2014). Using MPI: Portable Parallel Programming with the Message-Passing Interface (3rd ed.). MIT Press.",
         "[7] Chapman, B., Jost, G., & van der Pas, R. (2008). Using OpenMP: Portable Shared Memory Parallel Programming. MIT Press.",
-        "[8] Proyecto local. Código fuente src/simulator.cpp, gui/dashboard.py y scripts/run_experiment_metrics.py; conjunto results/experiments.csv.",
+        "[8] NexaGrid IoT. Código fuente src/simulator.cpp, gui/dashboard.py y scripts/run_experiment_metrics.py; conjunto experimental docs/03_ANEXOS_RESULTADOS/experiments.csv.",
     ]
     for ref in refs:
         story.append(Paragraph(ref, st["body"]))
 
-    story += [H1("Anexo A. Estructura del proyecto", st), code(
+    story += [H1("Anexo A. Estructura del producto", st), code(
         "src/simulator.cpp                 Núcleo MPI/OpenMP/MQTT\n"
         "gui/dashboard.py                  Interfaz y consumidor MQTT\n"
         "config/mosquitto.conf             Configuración del broker\n"
         "docker-compose.yml                Despliegue local del broker\n"
         "scripts/run_experiment_metrics.py Automatización y medición\n"
         "scripts/generate_report.py        Gráficos y speedup/eficiencia\n"
-        "results/experiments.csv           Datos experimentales", st),
+        "docs/03_ANEXOS_RESULTADOS/        Datos y gráficas experimentales", st),
         H1("Anexo B. Reproducción mínima", st), code(
         "docker compose up -d\n"
         "powershell -ExecutionPolicy Bypass -File .\\scripts\\build_windows_msys2.ps1\n"
         "python -m pip install -r requirements.txt\n"
         "python gui\\dashboard.py\n"
-        "powershell -ExecutionPolicy Bypass -File .\\scripts\\run_final_simulation.ps1 `\n"
+        "powershell -ExecutionPolicy Bypass -File .\\scripts\\run_simulation.ps1 `\n"
         "  -Processes 4 -Threads 4 -Sensors 100000 -Interval 5 -Duration 60", st),
         H1("Anexo C. Correspondencia con capacidades técnicas", st), academic_table([
-            ["Concepto", "Evidencia en el proyecto"],
+            ["Concepto", "Evidencia en el producto"],
             ["Descomposición de dominio", "Rangos contiguos de sensores por rank e hilo"],
             ["Memoria distribuida", "Procesos MPI con estado independiente"],
             ["Memoria compartida", "Región omp parallel y contador común"],

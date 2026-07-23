@@ -3,8 +3,8 @@ from collections import defaultdict
 from pathlib import Path
 
 
-RESULTS = Path("results/experiments.csv")
-OUT_DIR = Path("results")
+RESULTS = Path("docs/03_ANEXOS_RESULTADOS/experiments.csv")
+OUT_DIR = Path("docs/03_ANEXOS_RESULTADOS")
 SUMMARY = OUT_DIR / "speedup_efficiency.csv"
 
 
@@ -180,7 +180,7 @@ def main():
 
     write_speedup_efficiency(valid)
 
-    print("Graficas generadas en results/*.svg")
+    print("Gráficas generadas en docs/03_ANEXOS_RESULTADOS/*.svg")
     print(f"Resumen generado en {SUMMARY}")
 
 

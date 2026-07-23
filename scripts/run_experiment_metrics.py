@@ -374,7 +374,7 @@ def run_one(args, executable, writer, processes, threads, sensors, interval):
         flush=True,
     )
     if output and args.keep_logs:
-        log_dir = Path(args.project_root) / "results" / "logs"
+        log_dir = Path(args.project_root) / "docs" / "03_ANEXOS_RESULTADOS" / "logs"
         log_dir.mkdir(parents=True, exist_ok=True)
         (log_dir / f"{run_id}.log").write_text(output, encoding="utf-8")
 
@@ -414,7 +414,7 @@ def main():
     parser.add_argument("--docker-broker-container", default="paralela_final_mosquitto")
     parser.add_argument("--mpiexec", default=DEFAULT_MPIEXEC)
     parser.add_argument("--executable", default="")
-    parser.add_argument("--output", default="results/experiments.csv")
+    parser.add_argument("--output", default="docs/03_ANEXOS_RESULTADOS/experiments.csv")
     parser.add_argument("--drain-seconds", type=float, default=2.0)
     parser.add_argument("--append", action="store_true")
     parser.add_argument("--skip-existing", action="store_true")
