@@ -74,6 +74,27 @@ def summarize(rows):
     def mean(group, key):
         return statistics.mean(number(row, key) for row in group)
 
+    speedup_group = [
+        row for row in rows
+        if int(row["sensors"]) == 100000 and int(row["interval_seconds"]) == 5
+    ]
+    speedup_baseline_row = next(
+        (
+            row for row in speedup_group
+            if int(row["processes"]) == 1 and int(row["threads"]) == 1
+        ),
+        None,
+    )
+    speedup_baseline = (
+        number(speedup_baseline_row, "simulator_throughput_msgs_s")
+        if speedup_baseline_row else 0.0
+    )
+    speedup_peak = max(
+        (number(row, "simulator_throughput_msgs_s") for row in speedup_group),
+        default=0.0,
+    )
+    measured_speedup = speedup_peak / speedup_baseline if speedup_baseline else 0.0
+
     return {
         "count": len(rows),
         "sensors": sorted({int(r["sensors"]) for r in rows}),
@@ -89,6 +110,11 @@ def summarize(rows):
         "max_broker_memory": max(number(r, "broker_memory_max_mb") for r in rows),
         "max_broker_cpu": max(number(r, "broker_cpu_max_percent") for r in rows),
         "max_loss": max(number(r, "loss_percent") for r in rows),
+        "speedup_example": {
+            "baseline": speedup_baseline,
+            "peak": speedup_peak,
+            "speedup": measured_speedup,
+        },
     }
 
 
@@ -402,7 +428,13 @@ def build():
 
     story += [H1("10. Discusión", st), P(
         "El crecimiento del throughput con el número de sensores no debe confundirse automáticamente con aceleración paralela: el programa envía un lote completo por intervalo, por lo que la demanda nominal aumenta con N. Para 100 000 sensores y 5 s, la tasa solicitada es 20 000 mensajes/s; para 15 s es aproximadamente 6 666,67 mensajes/s. Los datos muestran que la plataforma sostuvo esas tasas en gran parte de la matriz."),
-        P("El beneficio de MPI y OpenMP se manifiesta como capacidad para repartir la generación y las conexiones, no como crecimiento indefinido del throughput. Una vez alcanzada la tasa configurada, más procesos o hilos reducen la eficiencia aritmética porque existe capacidad ociosa y aumenta la sobrecarga. En la matriz de speedup, el caso de 100 000 sensores a 5 s muestra una mejora desde 15 000 hasta 20 000 mensajes/s y un speedup de 1,333; después se estabiliza. El resto de configuraciones suele presentar speedup 1 porque ya satisface la tasa nominal con la base."),
+        P(
+            "El beneficio de MPI y OpenMP se manifiesta como capacidad para repartir la generación y las conexiones, no como crecimiento indefinido del throughput. "
+            "Una vez alcanzada la tasa configurada, más procesos o hilos reducen la eficiencia aritmética porque existe capacidad ociosa y aumenta la sobrecarga. "
+            f"En la matriz vigente, el caso de 100 000 sensores a 5 s parte de {summary['speedup_example']['baseline']:,.1f} mensajes/s, "
+            f"alcanza {summary['speedup_example']['peak']:,.1f} mensajes/s y obtiene un speedup máximo de {summary['speedup_example']['speedup']:.4f}; "
+            "después se estabiliza. En las configuraciones que ya satisfacen la tasa nominal con la base, añadir unidades paralelas no incrementa el throughput y reduce la eficiencia."
+        ),
         P("La latencia aumenta con la escala y puede aproximarse a uno o dos segundos en las cargas mayores. Esto es coherente con publicaciones en ráfaga: cada hilo recorre su rango y los últimos mensajes esperan detrás de los primeros. La ausencia de pérdida es favorable, pero el uso de QoS 0 no garantiza entrega bajo fallos de red; únicamente indica que, en el entorno local observado, contador y simulador coincidieron."),
         H2("10.1 Cuellos de botella", st)]
     story += bullets([
