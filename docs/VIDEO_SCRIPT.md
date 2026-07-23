@@ -1,5 +1,7 @@
 # Guion para video demostrativo
 
+Este guion corresponde al entregable 6 de la guia oficial. El video final debe mostrar evidencia visible de la arquitectura, la ejecucion y las metricas; este archivo no sustituye la grabacion.
+
 ## 1. Presentacion inicial
 
 Duracion sugerida: 20 segundos.
@@ -76,6 +78,8 @@ Mostrar:
 - Sensores activos.
 - Uso de CPU.
 - Uso de memoria.
+- Sensores conectados.
+- Sensores desconectados.
 
 ## 7. Mostrar resultados
 
@@ -101,3 +105,14 @@ Duracion sugerida: 20 segundos.
 Texto:
 
 > La solucion cumple con la distribucion MPI, concurrencia OpenMP, comunicacion MQTT, visualizacion en tiempo real y analisis de escalabilidad solicitado en el proyecto.
+
+## Checklist de grabacion
+
+- Broker Mosquitto activo.
+- Dashboard conectado.
+- Comando con procesos MPI, hilos OpenMP, sensores, intervalo y duracion.
+- Cambio de sensores de gris a verde.
+- Total, conectados, activos y desconectados.
+- Throughput, latencia, CPU y memoria.
+- Archivo CSV y graficas de rendimiento.
+- Cierre con conclusiones de escalabilidad.

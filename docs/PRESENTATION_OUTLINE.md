@@ -1,4 +1,6 @@
-# Recorrido ejecutivo de la solucion
+# Presentacion final de NexaGrid IoT
+
+Este esquema corresponde al entregable 7 de la guia oficial y respalda la presentacion incluida en `output/presentation/presentacion_final_iot_mqtt.pptx`.
 
 ## Diapositiva 1 - Titulo
 
@@ -39,6 +41,7 @@ Explicar:
 - Punto gris: sensor inactivo.
 - Punto verde: sensor activo.
 - Metricas en tiempo real.
+- Total de sensores, conectados, activos y desconectados.
 
 ## Diapositiva 8 - Experimentos
 
@@ -47,6 +50,7 @@ Variables:
 - Procesos MPI: 1, 2, 4, 8.
 - Hilos: 1, 2, 4, 8, 16, 32.
 - Sensores: 10 000, 50 000, 100 000.
+- Bonus opcional: 1 000 000.
 - Intervalos: 5, 10, 15 segundos.
 
 ## Diapositiva 9 - Resultados
