@@ -1,6 +1,6 @@
-# Proyecto Final - Simulacion Paralela Masiva de Sensores IoT MQTT
+# NexaGrid IoT
 
-Solucion completa para simular una ciudad inteligente con sensores IoT de temperatura y humedad.
+Plataforma independiente y reproducible para simular, transmitir y observar redes masivas de sensores ambientales. NexaGrid IoT integra procesamiento hibrido MPI/OpenMP, mensajeria MQTT, monitoreo en tiempo real y evidencia experimental.
 
 ## Componentes
 
@@ -15,10 +15,10 @@ Solucion completa para simular una ciudad inteligente con sensores IoT de temper
 - `scripts/generate_report.py`: genera graficas SVG desde resultados CSV.
 - `docs/INSTALLATION_MANUAL.md`: manual de instalacion y ejecucion.
 - `docs/TECHNICAL_REPORT.md`: informe tecnico del core.
-- `docs/STUDENT_MANUAL.md`: manual explicado paso a paso.
-- `docs/PRESENTATION_OUTLINE.md`: guion para presentacion final.
+- `docs/OPERATIONS_GUIDE.md`: guia funcional explicada paso a paso.
+- `docs/PRESENTATION_OUTLINE.md`: recorrido ejecutivo de la solucion.
 - `docs/VIDEO_SCRIPT.md`: guion para video demostrativo.
-- `docs/FINAL_PROJECT_COMPLIANCE.md`: mapeo contra el enunciado oficial.
+- `docs/SOLUTION_VALIDATION.md`: matriz de capacidades y evidencias.
 
 ## Ejecucion rapida
 
@@ -58,7 +58,7 @@ Para varios procesos MPI, iniciar `MsMpiLaunchSvc` como administrador y ejecutar
 powershell.exe -ExecutionPolicy Bypass -File .\scripts\run_final_simulation.ps1 -Processes 4 -Threads 4 -Sensors 10000 -Interval 2 -Duration 60
 ```
 
-## Entregables cubiertos
+## Paquete de entrega
 
 - Codigo fuente completo.
 - Manual de instalacion y ejecucion.
@@ -66,8 +66,8 @@ powershell.exe -ExecutionPolicy Bypass -File .\scripts\run_final_simulation.ps1 
 - Resultados experimentales reales generables con `scripts/run_experiment_metrics.py`.
 - Generador de graficas de rendimiento.
 - Guion para video demostrativo.
-- Esquema de presentacion final.
-- Mapeo de cumplimiento del enunciado oficial.
+- Recorrido ejecutivo de la solucion.
+- Matriz de capacidades y evidencias verificables.
 
 ## Experimentos con metricas completas
 

@@ -94,19 +94,20 @@ class MqttWorker(QtCore.QObject):
 class Dashboard(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Ciudad Inteligente - Sensores IoT MQTT")
-        self.resize(1280, 820)
+        self.setWindowTitle("NexaGrid IoT - Centro de Monitoreo")
+        available = QtGui.QGuiApplication.primaryScreen().availableGeometry()
+        self.resize(min(1280, int(available.width() * 0.92)), min(820, int(available.height() * 0.92)))
         self.setStyleSheet(
             """
             QMainWindow, QWidget {
                 background: #071018;
                 color: #d7e7ef;
                 font-family: Segoe UI;
-                font-size: 13px;
+                font-size: 12px;
             }
             QLabel#Title {
                 color: #f3fbff;
-                font-size: 22px;
+                font-size: 20px;
                 font-weight: 700;
             }
             QLabel#Subtitle {
@@ -124,7 +125,7 @@ class Dashboard(QtWidgets.QMainWindow):
             }
             QLabel.metricValue {
                 color: #ffffff;
-                font-size: 21px;
+                font-size: 18px;
                 font-weight: 700;
             }
             QLabel.legendText {
@@ -139,12 +140,12 @@ class Dashboard(QtWidgets.QMainWindow):
 
         root = QtWidgets.QWidget()
         layout = QtWidgets.QGridLayout(root)
-        layout.setContentsMargins(14, 14, 14, 14)
-        layout.setHorizontalSpacing(14)
-        layout.setVerticalSpacing(10)
+        layout.setContentsMargins(10, 8, 10, 8)
+        layout.setHorizontalSpacing(10)
+        layout.setVerticalSpacing(6)
         self.setCentralWidget(root)
 
-        title = QtWidgets.QLabel("Ciudad Inteligente - Monitoreo IoT MQTT")
+        title = QtWidgets.QLabel("NexaGrid IoT - Monitoreo de Sensores")
         title.setObjectName("Title")
         subtitle = QtWidgets.QLabel("Sensores ambientales simulados con actualizacion en tiempo real")
         subtitle.setObjectName("Subtitle")
@@ -175,8 +176,8 @@ class Dashboard(QtWidgets.QMainWindow):
         side_panel = QtWidgets.QFrame()
         side_panel.setObjectName("Panel")
         side_layout = QtWidgets.QVBoxLayout(side_panel)
-        side_layout.setContentsMargins(16, 16, 16, 16)
-        side_layout.setSpacing(12)
+        side_layout.setContentsMargins(10, 10, 10, 10)
+        side_layout.setSpacing(5)
 
         panel_title = QtWidgets.QLabel("Metricas")
         panel_title.setObjectName("Title")
@@ -200,7 +201,7 @@ class Dashboard(QtWidgets.QMainWindow):
             block = QtWidgets.QFrame()
             block.setStyleSheet("background: #102431; border-radius: 6px;")
             block_layout = QtWidgets.QVBoxLayout(block)
-            block_layout.setContentsMargins(10, 8, 10, 8)
+            block_layout.setContentsMargins(8, 3, 8, 3)
             label_widget = QtWidgets.QLabel(label)
             label_widget.setProperty("class", "metricLabel")
             value_widget = QtWidgets.QLabel("-")
@@ -212,7 +213,7 @@ class Dashboard(QtWidgets.QMainWindow):
             side_layout.addWidget(block)
             self.metric_values[key] = value_widget
 
-        side_layout.addSpacing(8)
+        side_layout.addSpacing(3)
         legend_title = QtWidgets.QLabel("Leyenda")
         legend_title.setStyleSheet("font-weight: 700; color: #ffffff;")
         side_layout.addWidget(legend_title)
@@ -375,7 +376,7 @@ def main():
     app = QtWidgets.QApplication(sys.argv)
     pg.setConfigOptions(antialias=False)
     window = Dashboard()
-    window.show()
+    window.showMaximized()
     sys.exit(app.exec())
 
 

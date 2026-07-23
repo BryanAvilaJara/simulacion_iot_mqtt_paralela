@@ -1,4 +1,4 @@
-# Checklist de entregables del PDF
+# Checklist de entrega y evidencias
 
 ## 1. Codigo fuente completo
 
@@ -83,7 +83,7 @@ Incluido guion:
 
 El video debe grabarse manualmente mostrando broker, dashboard, simulador y metricas.
 
-## 7. Presentacion final
+## 7. Presentacion ejecutiva
 
 Incluido esquema:
 
@@ -93,6 +93,6 @@ Incluido esquema:
 
 Incluido:
 
-- `docs/STUDENT_MANUAL.md`
+- `docs/OPERATIONS_GUIDE.md`
 
 Este archivo explica el proyecto desde cero y sirve para estudiar la defensa.

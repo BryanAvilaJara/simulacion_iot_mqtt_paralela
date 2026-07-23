@@ -51,7 +51,7 @@ Ese comando:
 4. Ejecuta solo las combinaciones faltantes, si existieran.
 5. Regenera las graficas.
 
-## Demo para exposicion
+## Demostracion funcional
 
 Broker:
 

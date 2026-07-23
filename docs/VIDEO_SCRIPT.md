@@ -6,7 +6,7 @@ Duracion sugerida: 20 segundos.
 
 Texto:
 
-> Este proyecto implementa una simulacion paralela masiva de sensores IoT para una ciudad inteligente. Se usan MPI, OpenMP, MQTT, Mosquitto y una interfaz grafica en Python.
+> NexaGrid IoT implementa una plataforma paralela de simulacion y monitoreo masivo de sensores para entornos urbanos inteligentes. Integra MPI, OpenMP, MQTT, Mosquitto y una interfaz grafica en Python.
 
 ## 2. Mostrar estructura del proyecto
 
