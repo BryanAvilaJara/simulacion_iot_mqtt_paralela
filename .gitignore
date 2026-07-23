@@ -11,5 +11,7 @@ scripts/__pycache__/
 .agents/
 .codex/
 .matplotlib-cache/
+.tools/
 output/pdf/charts_full_report/
 output/documentos/
+.matplotlib-cache/

@@ -1,4 +1,6 @@
-# Informe tecnico del core de la aplicacion
+# Informe tecnico del core de NexaGrid IoT
+
+Este documento describe la arquitectura, el modelo paralelo, la comunicación MQTT, la visualización y la evaluación experimental del núcleo de NexaGrid IoT.
 
 ## 1. Resumen
 
@@ -125,6 +127,7 @@ Tambien muestra:
 - Uso de memoria.
 - Mensajes totales.
 - Estado de conexion MQTT.
+- Sensores conectados y desconectados, derivados de los sensores conocidos y su ventana de actividad.
 
 ## 8. Metricas
 
@@ -164,7 +167,9 @@ Clientes MQTT activos estimados:
 clientes_mqtt = procesos_mpi * hilos_por_proceso
 ```
 
-En esta implementacion cada hilo OpenMP crea un cliente MQTT. No se crea una conexion real por cada sensor, porque el enunciado permite sensores virtuales y no exige un hilo por sensor. Esta decision permite escalar a decenas o cientos de miles de sensores.
+En esta implementación cada hilo OpenMP crea un cliente MQTT. No se crea una conexión real por cada sensor porque esa estrategia no escala a poblaciones masivas. La agrupación por hilo permite administrar decenas o cientos de miles de sensores virtuales preservando su identidad lógica.
+
+La frecuencia de transmisión se configura con `--interval`. La matriz de referencia utiliza 5, 10 y 15 segundos.
 
 Recursos del broker y del simulador:
 
@@ -175,17 +180,17 @@ Memoria maxima = mayor RSS observado durante la corrida
 
 Estas muestras se registran con `scripts/run_experiment_metrics.py`.
 
-## 9. Experimentos requeridos
+## 9. Validación experimental
 
 Configuraciones:
 
 - Procesos MPI: 1, 2, 4, 8.
 - Hilos: 1, 2, 4, 8, 16, 32.
 - Sensores: 10 000, 50 000, 100 000.
-- Bonus: 1 000 000 sensores.
+- Escala ampliada disponible: 1 000 000 sensores.
 - Intervalos: 5, 10 y 15 segundos.
 
-Los resultados se registran en `results/experiments.csv`.
+Los resultados se registran en `docs/03_ANEXOS_RESULTADOS/experiments.csv`.
 
 El archivo de resultados incluye:
 
@@ -198,6 +203,8 @@ El archivo de resultados incluye:
 - CPU y memoria del broker Mosquitto.
 - Clientes MQTT estimados.
 
+El dashboard muestra adicionalmente su propio consumo de memoria en tiempo real mediante `psutil`.
+
 Para generar las graficas y el resumen de speedup/eficiencia:
 
 ```powershell
@@ -206,25 +213,45 @@ python scripts\generate_report.py
 
 Salidas principales:
 
-- `results/throughput_by_sensors.svg`
-- `results/throughput_by_parallelism.svg`
-- `results/latency_by_sensors.svg`
-- `results/loss_by_sensors.svg`
-- `results/speedup_efficiency.csv`
+- `docs/03_ANEXOS_RESULTADOS/throughput_by_sensors.svg`
+- `docs/03_ANEXOS_RESULTADOS/throughput_by_parallelism.svg`
+- `docs/03_ANEXOS_RESULTADOS/latency_by_sensors.svg`
+- `docs/03_ANEXOS_RESULTADOS/loss_by_sensors.svg`
+- `docs/03_ANEXOS_RESULTADOS/speedup_efficiency.csv`
 
-## 10. Analisis esperado
+## 10. Resultados incluidos
+
+La evidencia entregada contiene 216 corridas correspondientes a:
+
+```text
+3 escalas de sensores x 3 intervalos x 4 procesos x 6 cantidades de hilos
+```
+
+Se cubren 10 000, 50 000 y 100 000 sensores. La prueba de 1 000 000 queda disponible como evaluación ampliada fuera de la matriz de referencia.
+
+## 11. Análisis de comportamiento
 
 Al aumentar procesos e hilos, el throughput debe crecer hasta alcanzar el limite del equipo, del broker o de la red. Despues de cierto punto, agregar hilos puede dejar de mejorar el rendimiento por contencion en CPU, memoria, sockets MQTT o broker.
 
 Para cargas grandes, la configuracion mas eficiente no siempre es la que usa mas hilos. Se debe comparar throughput, latencia y uso de recursos.
 
-## 11. Limitaciones
+## 12. Limitaciones
 
 - La simulacion usa clientes MQTT por hilo, no por sensor fisico real.
 - El dashboard puede convertirse en cuello de botella si intenta dibujar cientos de miles de puntos en cada refresco.
 - Mosquitto local tiene limites practicos de CPU, memoria y sockets.
 - Para 1 000 000 de sensores se recomienda ejecutar en una maquina con varios nucleos y suficiente memoria.
 
-## 12. Conclusiones
+## 13. Capacidades verificadas
 
-La arquitectura cumple el objetivo del proyecto porque integra MPI, OpenMP, MQTT y visualizacion en tiempo real. El diseno permite escalar progresivamente desde 10 000 hasta 100 000 sensores y deja preparada la evaluacion bonus de 1 000 000 sensores.
+- Arquitectura distribuida: implementada con MPI.
+- Concurrencia interna: implementada con OpenMP.
+- Sensores ambientales: temperatura y humedad en mensajes JSON.
+- Comunicacion: publicacion y suscripcion MQTT mediante Mosquitto.
+- Visualizacion: nube de puntos y metricas con PySide6/PyQtGraph.
+- Evaluacion de cargas: matriz de procesos, hilos, sensores e intervalos.
+- Rendimiento: throughput, latencia, perdida, CPU, memoria, speedup y eficiencia.
+
+## 14. Conclusiones
+
+NexaGrid IoT integra MPI, OpenMP, MQTT y visualización en tiempo real dentro de una solución operativa. El diseño permite escalar progresivamente desde 10 000 hasta 100 000 sensores y mantiene disponible una evaluación ampliada de 1 000 000 de sensores.

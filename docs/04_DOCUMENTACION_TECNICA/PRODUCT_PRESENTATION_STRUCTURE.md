@@ -1,4 +1,6 @@
-# Recorrido ejecutivo de la solucion
+# Presentación de NexaGrid IoT
+
+Este esquema respalda la presentación incluida en `docs/02_PRESENTACION/PRESENTACION_NEXAGRID_IOT.pptx`.
 
 ## Diapositiva 1 - Titulo
 
@@ -8,7 +10,7 @@ NexaGrid IoT: plataforma paralela de simulacion y monitoreo masivo de sensores.
 
 Se necesita simular una red masiva de sensores ambientales que envian datos en tiempo real. El reto es escalar desde 10 000 hasta 100 000 sensores, con opcion de 1 000 000.
 
-## Diapositiva 3 - Objetivos
+## Diapositiva 3 - Capacidades
 
 - Distribuir sensores usando MPI.
 - Paralelizar generacion con OpenMP.
@@ -39,26 +41,28 @@ Explicar:
 - Punto gris: sensor inactivo.
 - Punto verde: sensor activo.
 - Metricas en tiempo real.
+- Total de sensores, conectados, activos y desconectados.
 
-## Diapositiva 8 - Experimentos
+## Diapositiva 8 - Validación
 
 Variables:
 
 - Procesos MPI: 1, 2, 4, 8.
 - Hilos: 1, 2, 4, 8, 16, 32.
 - Sensores: 10 000, 50 000, 100 000.
+- Escala ampliada disponible: 1 000 000.
 - Intervalos: 5, 10, 15 segundos.
 
 ## Diapositiva 9 - Resultados
 
 Insertar:
 
-- Tabla `results/experiments.csv`.
-- Grafica `results/throughput_by_sensors.svg`.
-- Grafica `results/throughput_by_parallelism.svg`.
-- Grafica `results/latency_by_sensors.svg`.
-- Grafica `results/loss_by_sensors.svg`.
-- Tabla `results/speedup_efficiency.csv`.
+- Tabla `docs/03_ANEXOS_RESULTADOS/experiments.csv`.
+- Gráfica `docs/03_ANEXOS_RESULTADOS/throughput_by_sensors.svg`.
+- Gráfica `docs/03_ANEXOS_RESULTADOS/throughput_by_parallelism.svg`.
+- Gráfica `docs/03_ANEXOS_RESULTADOS/latency_by_sensors.svg`.
+- Gráfica `docs/03_ANEXOS_RESULTADOS/loss_by_sensors.svg`.
+- Tabla `docs/03_ANEXOS_RESULTADOS/speedup_efficiency.csv`.
 
 ## Diapositiva 10 - Analisis
 
@@ -70,11 +74,11 @@ Explicar:
 - En que punto aparece saturacion.
 - Que configuracion tuvo mejor eficiencia.
 
-## Diapositiva 11 - Conclusiones
+## Diapositiva 11 - Resultado consolidado
 
 La solucion integra programacion paralela, sistemas distribuidos, MQTT y visualizacion en tiempo real.
 
-## Diapositiva 12 - Demo
+## Diapositiva 12 - Operación
 
 Mostrar:
 

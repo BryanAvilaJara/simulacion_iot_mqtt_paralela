@@ -10,8 +10,8 @@ from pptx.util import Inches, Pt
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results" / "experiments.csv"
-OUTPUT = ROOT / "output" / "presentation" / "presentacion_final_iot_mqtt.pptx"
+RESULTS = ROOT / "docs" / "03_ANEXOS_RESULTADOS" / "experiments.csv"
+OUTPUT = ROOT / "docs" / "02_PRESENTACION" / "PRESENTACION_NEXAGRID_IOT.pptx"
 
 NAVY = RGBColor(9, 22, 34)
 TEAL = RGBColor(0, 128, 128)
@@ -210,7 +210,7 @@ def main():
     slide = blank(prs)
     add_title(slide, "El reto es simular muchos sensores sin crear un hilo por sensor")
     add_body(slide, [
-        "La guia pide una red masiva de sensores de temperatura y humedad.",
+        "NexaGrid IoT representa una red masiva de sensores de temperatura y humedad.",
         "El sistema debe escalar desde 10 000 hasta 100 000 sensores.",
         "Cada sensor virtual publica mediciones por MQTT hacia un broker.",
         "La actividad debe verse en tiempo real en una interfaz grafica.",
@@ -292,17 +292,17 @@ def main():
     add_footer(slide, 7)
 
     slide = blank(prs)
-    add_title(slide, "Las metricas exigidas quedan registradas en archivos reproducibles")
+    add_title(slide, "Las métricas operativas quedan registradas en archivos reproducibles")
     add_body(slide, [
-        "results/experiments.csv registra enviados, recibidos, perdida, latencia y recursos.",
-        "results/speedup_efficiency.csv calcula speedup y eficiencia.",
-        "results/*.svg contiene las graficas de throughput, latencia y perdida.",
-        "scripts/run_experiment_metrics.py permite repetir la matriz completa de la guia.",
+        "docs/03_ANEXOS_RESULTADOS/experiments.csv registra enviados, recibidos, perdida, latencia y recursos.",
+        "docs/03_ANEXOS_RESULTADOS/speedup_efficiency.csv calcula speedup y eficiencia.",
+        "docs/03_ANEXOS_RESULTADOS contiene las graficas de throughput, latencia y perdida.",
+        "scripts/run_experiment_metrics.py permite repetir la matriz completa de validación.",
     ])
     add_footer(slide, 8)
 
     slide = blank(prs)
-    add_title(slide, "La demo valida el flujo completo de extremo a extremo")
+    add_title(slide, "La operación valida el flujo completo de extremo a extremo")
     add_body(slide, [
         "1. Levantar Mosquitto con Docker Compose.",
         "2. Abrir el dashboard Python.",
@@ -313,12 +313,12 @@ def main():
     add_footer(slide, 9)
 
     slide = blank(prs)
-    add_title(slide, "Conclusion")
+    add_title(slide, "Resultado consolidado")
     add_body(slide, [
-        "El proyecto cumple la arquitectura solicitada: MPI, OpenMP, MQTT y visualizacion grafica.",
+        "NexaGrid IoT integra MPI, OpenMP, MQTT y visualización gráfica en una arquitectura operativa.",
         "La simulacion escala hasta 100 000 sensores en las pruebas reales registradas.",
         "La evidencia experimental ya incluye throughput, latencia, perdida, recursos y clientes MQTT.",
-        "La matriz completa puede repetirse con el runner preparado para la entrega final.",
+        "La matriz completa puede repetirse con el runner incluido en el producto.",
     ])
     add_footer(slide, 10)
 
