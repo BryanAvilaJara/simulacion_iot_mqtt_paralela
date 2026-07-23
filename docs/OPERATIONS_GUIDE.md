@@ -1,10 +1,10 @@
-# Manual explicado para el estudiante
+# Guia funcional y de operacion
 
 ## 1. Que problema resuelve este proyecto
 
 El proyecto simula una ciudad inteligente con muchos sensores IoT. Cada sensor mide temperatura y humedad. Esos datos se envian por MQTT a un broker. Luego una interfaz grafica recibe los datos y muestra que sensores estan activos.
 
-La parte importante del curso es que no se hace de forma secuencial. Se usa programacion paralela:
+El procesamiento no se realiza de forma secuencial. La solucion aplica programacion paralela:
 
 - MPI divide el trabajo entre procesos.
 - OpenMP divide el trabajo dentro de cada proceso usando hilos.
@@ -172,7 +172,7 @@ Total de unidades paralelas:
 4 procesos x 4 hilos = 16 unidades de trabajo
 ```
 
-## 11. Como defender el proyecto
+## 11. Como presentar la solucion
 
 Frase recomendada:
 
@@ -216,9 +216,9 @@ Speedup:
 cuanto mas rapido es el sistema paralelo frente al caso base
 ```
 
-## 14. Que archivos entregar
+## 14. Paquete de entrega
 
-Entregar:
+El paquete incluye:
 
 - Carpeta completa del proyecto.
 - `docs/INSTALLATION_MANUAL.md`.
@@ -228,7 +228,7 @@ Entregar:
 - Video demostrativo grabado.
 - Presentacion basada en `docs/PRESENTATION_OUTLINE.md`.
 
-## 15. Preguntas probables del docente
+## 15. Preguntas tecnicas frecuentes
 
 Pregunta: Por que no se creo un cliente MQTT por cada sensor?
 

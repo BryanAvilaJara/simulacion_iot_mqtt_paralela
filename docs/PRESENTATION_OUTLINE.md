@@ -1,8 +1,8 @@
-# Presentacion final
+# Recorrido ejecutivo de la solucion
 
 ## Diapositiva 1 - Titulo
 
-Simulacion Paralela Masiva de Sensores IoT MQTT para una Ciudad Inteligente.
+NexaGrid IoT: plataforma paralela de simulacion y monitoreo masivo de sensores.
 
 ## Diapositiva 2 - Problema
 

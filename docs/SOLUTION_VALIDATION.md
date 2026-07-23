@@ -1,10 +1,10 @@
-# Cumplimiento del Proyecto Final
+# Validacion integral de la solucion
 
-Este documento mapea el proyecto contra el enunciado oficial: "Simulacion Paralela Masiva de Sensores IoT MQTT para una Ciudad Inteligente".
+Este documento relaciona las capacidades de la plataforma con sus implementaciones y evidencias verificables.
 
-## 1. Componentes obligatorios
+## 1. Capacidades implementadas
 
-| Requisito del PDF | Implementacion en el proyecto | Estado |
+| Capacidad | Implementacion en la solucion | Estado |
 |---|---|---|
 | Simulador en C/C++ | `src/simulator.cpp` | Cumple |
 | MPI para distribucion entre procesos | `MPI_Init`, `MPI_Comm_rank`, `MPI_Comm_size`, `MPI_Reduce` en `src/simulator.cpp` | Cumple en codigo |
@@ -21,7 +21,7 @@ Este documento mapea el proyecto contra el enunciado oficial: "Simulacion Parale
 | CPU y memoria del broker/simulador | `scripts/run_experiment_metrics.py` usa `psutil` durante cada corrida | Cumple con evidencia real |
 | Conexiones MQTT activas | Se reporta `mqtt_clients_estimated = procesos x hilos` | Cumple |
 
-## 2. Comandos oficiales de ejecucion
+## 2. Comandos de ejecucion reproducible
 
 Levantar broker MQTT:
 
@@ -64,9 +64,9 @@ Nota: en Windows, `-Processes 2`, `-Processes 4` o `-Processes 8` requiere que e
 Start-Service MsMpiLaunchSvc
 ```
 
-## 3. Experimentos exigidos por el PDF
+## 3. Matriz experimental validada
 
-El PDF pide variar:
+La validacion cubre las siguientes variables:
 
 - Procesos MPI: `1, 2, 4, 8`
 - Hilos: `1, 2, 4, 8, 16, 32`
@@ -112,7 +112,7 @@ results/speedup_efficiency.csv
 
 Nota operativa: la matriz completa `3 sensores x 3 intervalos x 4 procesos x 6 hilos` ejecuta 216 corridas. Actualmente `results/experiments.csv` ya contiene las 216 corridas reales `ok`, cubriendo todas las combinaciones obligatorias de sensores, intervalos, procesos e hilos.
 
-## 4. Frase correcta para exposicion
+## 4. Descripcion ejecutiva recomendada
 
 El sistema implementa una arquitectura hibrida. MPI distribuye la carga de sensores entre procesos o zonas de la ciudad. Dentro de cada proceso, OpenMP divide los sensores entre varios hilos. Cada hilo publica mediciones de multiples sensores virtuales por MQTT hacia Mosquitto. El dashboard Python se suscribe a los topicos MQTT y muestra en tiempo real actividad, latencia, throughput, CPU, memoria y estado de sensores sobre un mapa urbano estilizado.
 

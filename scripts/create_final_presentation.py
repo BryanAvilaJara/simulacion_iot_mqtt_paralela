@@ -193,7 +193,7 @@ def main():
     slide = blank(prs)
     title = slide.shapes.add_textbox(Inches(0.8), Inches(1.7), Inches(11.8), Inches(1.1))
     p = title.text_frame.paragraphs[0]
-    p.text = "Simulacion Paralela Masiva de Sensores IoT MQTT"
+    p.text = "NexaGrid IoT"
     p.font.size = Pt(36)
     p.font.bold = True
     p.font.color.rgb = NAVY

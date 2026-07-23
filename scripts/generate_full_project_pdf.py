@@ -324,7 +324,7 @@ def header_footer(canvas, doc):
     canvas.saveState()
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(MUTED)
-    canvas.drawString(doc.leftMargin, letter[1] - 0.48 * inch, "Simulacion Paralela Masiva de Sensores IoT MQTT")
+    canvas.drawString(doc.leftMargin, letter[1] - 0.48 * inch, "NexaGrid IoT")
     canvas.drawRightString(letter[0] - doc.rightMargin, 0.45 * inch, f"Pagina {doc.page}")
     canvas.setStrokeColor(colors.HexColor("#d6dee8"))
     canvas.line(doc.leftMargin, letter[1] - 0.55 * inch, letter[0] - doc.rightMargin, letter[1] - 0.55 * inch)
@@ -344,16 +344,16 @@ def build_pdf():
         rightMargin=0.75 * inch,
         topMargin=0.78 * inch,
         bottomMargin=0.68 * inch,
-        title="Informe manual proyecto IoT MQTT paralelo",
+        title="NexaGrid IoT — Informe tecnico y operativo",
     )
     story = []
 
     story.append(Spacer(1, 0.35 * inch))
     story.append(Paragraph("INFORME TECNICO Y MANUAL DE COMPRENSION", styles["Small"]))
-    story.append(Paragraph("Simulacion Paralela Masiva de Sensores IoT MQTT para una Ciudad Inteligente", styles["Title"]))
+    story.append(Paragraph("NexaGrid IoT — Plataforma paralela de sensores para entornos inteligentes", styles["Title"]))
     story.append(
         Paragraph(
-            "Documento formal de arquitectura, programacion paralela/concurrente, metricas, resultados, limitaciones y guia de defensa.",
+            "Documento formal de arquitectura, programacion paralela/concurrente, metricas, resultados, limitaciones y operacion.",
             styles["Subtitle"],
         )
     )
@@ -362,7 +362,7 @@ def build_pdf():
             [
                 ["Campo", "Detalle"],
                 ["Proyecto", "Simulacion de sensores IoT ambientales con MPI, OpenMP, MQTT y GUI Python"],
-                ["Curso", "Programacion Paralela / Concurrente"],
+                ["Dominio tecnico", "Computacion paralela, sistemas concurrentes e IoT"],
                 ["Repositorio", "github.com/BryanAvilaJara/simulacion_iot_mqtt_paralela"],
                 ["Estado experimental", f"Matriz completa: {summary['count']} corridas reales ok"],
                 ["Fecha", datetime.now().strftime("%Y-%m-%d")],
@@ -376,7 +376,7 @@ def build_pdf():
         callout(
             "Idea central",
             "El proyecto no es una animacion de puntos. Cada punto representa un sensor virtual que publica datos por MQTT. "
-            "Lo principal del curso esta en como el simulador reparte la carga con MPI y OpenMP para manejar miles de sensores.",
+            "La capacidad central esta en como el simulador reparte la carga con MPI y OpenMP para manejar miles de sensores.",
             styles,
         )
     )
@@ -397,7 +397,7 @@ def build_pdf():
         "11. Metricas y parametros modificables",
         "12. Experimentos y resultados",
         "13. Limitaciones y mejoras",
-        "14. Guia de exposicion",
+        "14. Recorrido de presentacion",
         "15. Apendice tecnico",
     ]:
         story.append(p(item, styles))
@@ -413,7 +413,7 @@ def build_pdf():
     )
     story.append(
         p(
-            "El objetivo academico es demostrar programacion paralela y concurrente. Para eso se usa MPI para distribuir sensores entre procesos "
+            "El objetivo tecnico es demostrar una arquitectura paralela y concurrente reproducible. Para eso se usa MPI para distribuir sensores entre procesos "
             "y OpenMP para dividir el trabajo dentro de cada proceso.",
             styles,
         )
@@ -748,7 +748,7 @@ def build_pdf():
         )
     )
 
-    story.append(h1("14. Guia de exposicion", styles))
+    story.append(h1("14. Recorrido de presentacion", styles))
     story.extend(
         bullet_items(
             [
